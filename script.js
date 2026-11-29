@@ -25,36 +25,35 @@ closeButton.addEventListener("click", closeSidebar);
 // Klik area gelap untuk menutup
 overlay.addEventListener("click", closeSidebar);
 // GENRE DROPDOWN
+// GENRE DROPDOWN
 
 const genreButton = document.querySelector(".genre-toggle");
 const genreDropdown = document.querySelector(".genre-dropdown");
 
-genreButton.addEventListener("click", function(event) {
-    event.preventDefault();
-    genreDropdown.classList.toggle("active");
-});
+if (genreButton && genreDropdown) {
+    genreButton.addEventListener("click", function(event) {
+        event.preventDefault();
+        genreDropdown.classList.toggle("active");
+    });
+}
+
 const genreGroups = document.querySelectorAll(".genre-group");
 
 genreGroups.forEach(function(group) {
-
     const button = group.querySelector(".genre-item");
 
-    button.addEventListener("click", function() {
+    if (button) {
+        button.addEventListener("click", function() {
+            genreGroups.forEach(function(otherGroup) {
+                if (otherGroup !== group) {
+                    otherGroup.classList.remove("active");
+                }
+            });
 
-        // Tutup genre lainnya
-        genreGroups.forEach(function(otherGroup) {
-            if (otherGroup !== group) {
-                otherGroup.classList.remove("active");
-            }
+            group.classList.toggle("active");
         });
-
-        // Buka atau tutup genre yang diklik
-        group.classList.toggle("active");
-
-    });
-
+    }
 });
-
 // FEATURED BUTTON INTERACTION
 
 const featuredButtons = document.querySelectorAll(

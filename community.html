@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AULUNE — Community</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+       
+        <!-- Left: Logo and Menu -->
+         <div class="header-left">
+            <button class="menu-button" aria-label="open menu">
+                ☰
+            </button>
+
+             <!-- MODE SWITCHER -->
+            <div class="mode-switcher">
+
+                <button class="mode-option active" data-mode="reader">
+                    Reader Mode
+                </button>
+
+                <button class="mode-option" data-mode="author">
+                    Author Mode
+                </button>
+            </div>
+         
+            <a href="#" class="logo">AULUNE</a>
+         </div>
+
+         <!-- SIDEBAR -->
+          <div class="sidebar-overlay"></div>   
+          
+          <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h2>AULUNE</h2>
+                <button class="close-sidebar">x</button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="sidebar-label">YOUR LIBRARY</p>
+                <a href="#">Bookmarks</a>
+                <a href="#">Liked Stories</a>
+                <a href="#">Recently Read</a>
+                
+                <hr>
+                <p class="sidebar-label">YOUR ACTIVITY</p>
+
+                <a href="#">Notifications</a>
+                <a href="#">Messages</a>
+
+            </nav>
+          </aside>
+          
+         <!-- Center: Navigation -->
+            <nav class="main-nav">
+                <a href="index.html" >Home</a>
+                <a href="discover.html">Discover</a>
+                <a href="community.html" class="active">Community</a>
+            </nav>
+          <!-- Right: Actions -->
+           
+        <div class="header-actions">
+
+            <button class="search-button" aria-label="Search">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="10.8" cy="10.8" r="7.2"/>
+                    <path d="M16.2 16.2L21 21"/>
+                </svg>
+            </button>
+
+            <button class="messages-button" aria-label="Messages">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                    8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9
+                    L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8
+                    8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9
+                    h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
+                </svg>
+            </button>
+
+            <button class="notification-button" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8a6 6 0 0 0-12 0
+                    c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+            </button>
+
+            <button class="account-button" aria-label="Account">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M6.5 19a5.5 5.5 0 0 1 11 0"/>
+                </svg>
+            </button>
+
+        </div>
+
+
+    </header>
+
+    <!-- COMMUNITY CONTENT -->
+    <main class="community-page">
+
+        <section class="community-hero">
+            <p class="community-eyebrow">THE AULUNE COMMUNITY</p>
+
+            <h1>Every story has a space.</h1>
+
+            <p>
+                A place for readers and authors to stay connected
+                beyond the pages.
+            </p>
+        </section>
+
+        
+        <section class="my-channels">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-eyebrow">YOUR COMMUNITY</p>
+                    <h2>My Channels</h2>
+                    <p>Your favorite stories, all in one place.</p>
+                </div>
+
+                <a href="#" class="view-all">View All</a>
+            </div>
+
+            <div class="channel-list">
+
+                <!-- CHANNEL 1 -->
+                <!-- CHANNEL 1 -->
+                <a href="channel.html" class="channel-item">
+
+                    <div class="channel-avatar">
+                        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=200&h=200&fit=crop" alt="The Last September">
+                    </div>
+
+                    <div class="channel-info">
+                        <div class="channel-title">
+                            <h3>The Last September</h3>
+                            <span class="channel-time">2h ago</span>
+                        </div>
+
+                        <p class="channel-author">A story by: Olivia Bennett</p>
+
+                        <p class="channel-preview">
+                            New announcement: Chapter 12 is finally here!
+                        </p>
+                    </div>
+
+                    <span class="channel-unread"></span>
+
+                </a>
+                <!-- CHANNEL 2 -->
+                <a href="channel.html" class="channel-item">
+
+                    <div class="channel-avatar">
+                        <img src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=200&h=200&fit=crop"
+                        alt="Letters from Winter">
+                    </div>
+
+                    <div class="channel-info">
+                        <div class="channel-title">
+                            <h3>Letters from Winter</h3>
+                            <span class="channel-time">Yesterday</span>
+                        </div>
+
+                        <p class="channel-author">A story by: Eleanor Rose</p>
+
+                        <p class="channel-preview">
+                            Author note: A little update for everyone...
+                        </p>
+                    </div>
+
+                </a>
+
+            </div>
+          
+            <section class="discover-channels">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">FIND YOUR COMMUNITY</p>
+                        <h2>Discover Channels</h2>
+                        <p>Find a space behind the stories you love.</p>
+                    </div>
+
+                    <a href="#" class="view-all">Explore All</a>
+                </div>
+
+                <div class="discover-channel-list">
+
+                    <!-- DISCOVER CHANNEL 1 -->
+                    <article class="discover-channel-item">
+
+                        <div class="channel-avatar">
+                            <img
+                                src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=200&h=200&fit=crop"
+                                alt="Midnight Library">
+                        </div>
+
+                        <div class="discover-channel-info">
+                            <h3>Midnight Library</h3>
+                            <p class="channel-author">A story by: Adrian Blake</p>
+                            <p class="discover-description">
+                                A world of secrets, forgotten stories, and midnight mysteries.
+                            </p>
+                            <span class="channel-followers">1.2K followers</span>
+                        </div>
+
+                        <button class="channel-follow-btn">+ Follow</button>
+
+                    </article>
+
+                    <!-- DISCOVER CHANNEL 2 -->
+                    <article class="discover-channel-item">
+
+                        <div class="channel-avatar">
+                            <img
+                                src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=200&h=200&fit=crop"
+                                alt="Garden of Whispers">
+                        </div>
+
+                        <div class="discover-channel-info">
+                            <h3>Garden of Whispers</h3>
+                            <p class="channel-author">A story by: Amelia Rose</p>
+                            <p class="discover-description">
+                                Step into an enchanted world beyond imagination.
+                            </p>
+                            <span class="channel-followers">856 followers</span>
+                        </div>
+
+                        <button class="channel-follow-btn">+ Follow</button>
+
+                    </article>
+
+                    <!-- DISCOVER CHANNEL 3 -->
+                    <article class="discover-channel-item">
+
+                        <div class="channel-avatar">
+                            <img
+                                src="https://images.unsplash.com/photo-1511497584788-876760111969?w=200&h=200&fit=crop"
+                                alt="The Hidden Garden">
+                        </div>
+
+                        <div class="discover-channel-info">
+                            <h3>The Hidden Garden</h3>
+                            <p class="channel-author">A story by: Clara Evelyn</p>
+                            <p class="discover-description">
+                                Every secret has a place where it begins.
+                            </p>
+                            <span class="channel-followers">642 followers</span>
+                        </div>
+
+                        <button class="channel-follow-btn">+ Follow</button>
+
+                    </article>
+
+                </div>
+
+            </section>
+        </section>            
+
+    </main>
+        <footer class="site-footer">
+
+            <div class="footer-content">
+
+                <div class="footer-column">
+                    <h3>COMMUNITY</h3>
+                    <a href="#">Community</a>
+                    <a href="#">For Authors</a>
+                    <a href="#">Writing Guidelines</a>
+                    <a href="#">Community Guidelines</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>ABOUT AULUNE</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Our Vision</a>
+                    <a href="#">Contact</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>HELP & SUPPORT</h3>
+                    <a href="#">Help Center</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+
+            </div>
+
+            
+            <div class="footer-social">
+                <h3>CONNECT WITH US</h3>
+            
+                <div class="social-links">
+
+                    <a href="#">
+                        <span class="social-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="18" height="18" rx="5"
+                                    stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="12" r="4"
+                                        stroke="currentColor" stroke-width="2"/>
+                                <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+                            </svg>
+                        </span>
+                        Instagram
+                    </a>
+
+                    <a href="#">
+                        <span class="social-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8Z"
+                                    fill="#E5C7C5"/>
+                                <path d="m9.5 8.5 6 3.5-6 3.5Z" fill="#352B26"/>
+                            </svg>
+                        </span>
+                        YouTube
+                    </a>
+
+                    <a href="#">
+                        <span class="social-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.5L5.4 22H2.2l7.3-8.5L1.7 2h6.5l4.5 6.9L18.9 2Z"
+                                    fill="currentColor"/>
+                            </svg>
+                        </span>
+                        X (Twitter)
+                    </a>
+
+                    <a href="#">
+                        <span class="social-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8Z"
+                                    fill="currentColor"/>
+                            </svg>
+                        </span>
+                        Facebook
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 AULUNE. All rights reserved.</p>
+                <span>A universe where every story finds its reader.</span>
+            </div>
+
+
+        </footer>
+        
+    <script src="script.js"></script>
+
+</body>
+</html>
