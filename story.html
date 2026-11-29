@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where Dreams Bloom | AULUNE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="detail-page">
+
+    <div class="detail-backdrop" id="detailBackdrop"></div>
+
+    <header class="detail-topbar">
+        <a href="discover.html" class="detail-back">←</a>
+        <span class="detail-brand">AULUNE</span>
+        <button class="detail-more" aria-label="More options">⋮</button>
+    </header>
+
+    <main class="detail-container">
+
+        <!-- STORY INFORMATION -->
+        <section class="detail-hero">
+
+            <img
+                id="storyCover"
+                class="detail-cover"
+                src="images/where-dreams-bloom.jpg"
+                alt="Where Dreams Bloom cover"
+            >
+
+            <div class="detail-information">
+
+                <span class="detail-category" id="storyCategory">
+                    FEATURED STORY
+                </span>
+
+                <h1 id="storyTitle">Where Dreams Bloom</h1>
+
+                <p class="detail-author">
+                    by <span id="storyAuthor">Maeve</span>
+                </p>
+
+                <p class="detail-synopsis" id="storySynopsis">
+                    A story about dreams, friendship, love, and the
+                    unexpected moments that change our lives.
+                </p>
+
+                <div class="detail-genres" id="storyGenres">
+                    <span>Romance</span>
+                    <span>Drama</span>
+                    <span>Slice of Life</span>
+                </div>
+
+                <div class="detail-stats">
+                    <span>♡ <span id="storyLikes">0</span></span>
+                    <span>◉ <span id="storyViews">0</span></span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STORY TABS -->
+        <nav class="detail-tabs">
+            <button class="detail-tab active" data-tab="episodes">
+                Episodes
+            </button>
+
+            <button class="detail-tab" data-tab="similar">
+                Similar Stories
+            </button>
+        </nav>
+
+        <!-- EPISODES -->
+        <section class="detail-content" id="episodesPanel">
+
+            <div class="episode-heading">
+                <h2 id="episodeCount">Episodes</h2>
+
+                <select id="episodeSort" aria-label="Sort episodes">
+                    <option value="oldest">Oldest first ↑</option>
+                    <option value="newest">Newest first ↓</option>
+                </select>
+            </div>
+
+            <div id="episodeList" class="episode-list"></div>
+
+        </section>
+
+        <!-- SIMILAR STORIES -->
+        <section class="detail-content" id="similarPanel" hidden>
+            <div class="empty-stories">
+                Similar stories will appear here.
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // =====================================
+        // STORY DATA
+        // Later, this data will come from database.
+        // =====================================
+
+        const story = {
+            title: "Where Dreams Bloom",
+            author: "Maeve",
+
+            cover: "images/where-dreams-bloom.jpg",
+
+            category: "FEATURED STORY",
+
+            synopsis:
+                "A story about dreams, friendship, love, and the unexpected moments that change our lives. Follow their journey as they discover that growing up is never as simple as it seems.",
+
+            genres: ["Romance", "Drama", "Slice of Life"],
+
+            likes: 120,
+            views: 2500,
+
+            // Leave seasons empty if the author
+            // does not want to use seasons.
+
+            seasons: [],
+
+            // Episodes can be used directly
+            // when the story has no seasons.
+
+            episodes: [
+                {
+                    title: "Prologue",
+                    date: "29 Nov 2026",
+                    thumbnail: "images/episode-1.jpg",
+                    link: "#"
+                },
+                {
+                    title: "Episode 1 — The Beginning",
+                    date: "30 Nov 2026",
+                    thumbnail: "images/episode-2.jpg",
+                    link: "#"
+                },
+                {
+                    title: "Episode 2 — First Meeting",
+                    date: "01 Dec 2026",
+                    thumbnail: "images/episode-3.jpg",
+                    link: "#"
+                }
+            ]
+        };
+
+
+        // =====================================
+        // DISPLAY STORY INFORMATION
+        // =====================================
+
+        document.getElementById("storyTitle").textContent =
+            story.title;
+
+        document.getElementById("storyAuthor").textContent =
+            story.author;
+
+        document.getElementById("storySynopsis").textContent =
+            story.synopsis;
+
+        document.getElementById("storyCategory").textContent =
+            story.category;
+
+        document.getElementById("storyLikes").textContent =
+            story.likes;
+
+        document.getElementById("storyViews").textContent =
+            story.views;
+
+        document.getElementById("storyCover").src =
+            story.cover;
+
+        document.getElementById("detailBackdrop").style.backgroundImage =
+            `url("${story.cover}")`;
+
+        document.getElementById("storyGenres").innerHTML =
+            story.genres.map(genre =>
+                `<span>${genre}</span>`
+            ).join("");
+
+
+        // =====================================
+        // DISPLAY EPISODES
+        // =====================================
+
+        const episodeList =
+            document.getElementById("episodeList");
+
+        const episodeCount =
+            document.getElementById("episodeCount");
+
+        function renderEpisodes() {
+
+            episodeList.innerHTML = "";
+
+            const sortOrder =
+                document.getElementById("episodeSort").value;
+
+            // If the author uses seasons,
+            // show episodes grouped by season.
+
+            if (story.seasons.length > 0) {
+
+                story.seasons.forEach((season, index) => {
+
+                    const seasonSection =
+                        document.createElement("section");
+
+                    seasonSection.className = "season-section";
+
+                    const seasonTitle =
+                        document.createElement("h3");
+
+                    seasonTitle.textContent = season.title;
+
+                    seasonSection.appendChild(seasonTitle);
+
+                    const episodes = [...season.episodes];
+
+                    if (sortOrder === "newest") {
+                        episodes.reverse();
+                    }
+
+                    episodes.forEach(episode => {
+                        seasonSection.appendChild(
+                            createEpisodeCard(episode)
+                        );
+                    });
+
+                    episodeList.appendChild(seasonSection);
+                });
+
+                const total = story.seasons.reduce(
+                    (sum, season) => sum + season.episodes.length,
+                    0
+                );
+
+                episodeCount.textContent = total + " Episodes";
+
+            } else {
+
+                // No season: display all episodes directly.
+
+                const episodes = [...story.episodes];
+
+                if (sortOrder === "newest") {
+                    episodes.reverse();
+                }
+
+                episodes.forEach(episode => {
+                    episodeList.appendChild(
+                        createEpisodeCard(episode)
+                    );
+                });
+
+                episodeCount.textContent =
+                    episodes.length + " Episodes";
+            }
+        }
+
+
+        // =====================================
+        // EPISODE CARD
+        // =====================================
+
+        function createEpisodeCard(episode) {
+
+            const card = document.createElement("article");
+
+            card.className = "episode-card";
+
+            const image = document.createElement("img");
+
+            image.src = episode.thumbnail;
+            image.alt = episode.title;
+
+            const information = document.createElement("div");
+
+            information.className = "episode-info";
+
+            const title = document.createElement("h3");
+
+            title.textContent = episode.title;
+
+            const date = document.createElement("p");
+
+            date.textContent = episode.date;
+
+            const button = document.createElement("a");
+
+            button.href = episode.link;
+            button.className = "episode-read";
+            button.textContent = "Read";
+
+            information.appendChild(title);
+            information.appendChild(date);
+
+            card.appendChild(image);
+            card.appendChild(information);
+            card.appendChild(button);
+
+            return card;
+        }
+
+        renderEpisodes();
+
+
+        // =====================================
+        // SORT EPISODES
+        // =====================================
+
+        document.getElementById("episodeSort")
+            .addEventListener("change", renderEpisodes);
+
+
+        // =====================================
+        // STORY TABS
+        // =====================================
+
+        const tabs =
+            document.querySelectorAll(".detail-tab");
+
+        tabs.forEach(tab => {
+
+            tab.addEventListener("click", () => {
+
+                tabs.forEach(item =>
+                    item.classList.remove("active")
+                );
+
+                tab.classList.add("active");
+
+                const selectedTab = tab.dataset.tab;
+
+                document.getElementById("episodesPanel").hidden =
+                    selectedTab !== "episodes";
+
+                document.getElementById("similarPanel").hidden =
+                    selectedTab !== "similar";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
