@@ -731,10 +731,49 @@ body {
     color: #A77F80;
 }
 
+
 .readers-pick-list {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 5px 15px;
+    flex-wrap: nowrap;
+
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.readers-pick-list::-webkit-scrollbar {
+    display: none;
+}
+
+/* Ukuran kartu Reader's Pick */
+.readers-pick-list .story-card {
+    flex: 0 0 250px;
+    width: 250px;
+    height: 320px;
+    scroll-snap-align: start;
+}
+
+@media (max-width: 600px) {
+
+    .readers-pick-list {
+        gap: 14px;
+        padding: 10px 3px 15px;
+    }
+
+    .readers-pick-list .story-card {
+        flex: 0 0 210px;
+        width: 210px;
+        height: 275px;
+    }
+
 }
 
 .story-card {
@@ -2935,4 +2974,55 @@ a.channel-item {
         font-size: 13px;
         white-space: nowrap;
     }
+}
+
+@media (max-width: 600px) {
+    .genre-dropdown {
+        top: 145px;
+    }
+}
+
+
+/* FIX MOBILE COMMUNITY & CHANNEL */
+
+@media (max-width: 650px) {
+
+    .community-page,
+    .channel-page {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 28px 18px;
+    }
+
+    .community-hero {
+        padding: 45px 18px;
+        border-radius: 14px;
+    }
+
+    .community-hero h1 {
+        font-size: 32px;
+    }
+
+    .community-page .section-heading {
+        gap: 12px;
+    }
+
+    .channel-item,
+    .discover-channel-item {
+        gap: 12px;
+        padding: 18px 6px;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .channel-title {
+        min-width: 0;
+    }
+
+    .channel-title h3 {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
 }
