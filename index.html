@@ -43,20 +43,35 @@
             </div>
 
             <nav class="sidebar-menu">
-                <p class="sidebar-label">YOUR LIBRARY</p>
-                <a href="#">Bookmarks</a>
-                <a href="#">Liked Stories</a>
-                <a href="#">Recently Read</a>
-                
-                <hr>
-                <p class="sidebar-label">YOUR ACTIVITY</p>
 
-                <a href="#">Notifications</a>
-                <a href="#">Messages</a>
+    <p class="sidebar-label">YOUR LIBRARY</p>
 
-            </nav>
-          </aside>
-          
+    <a href="#" class="sidebar-link" data-page="bookmarks">
+        Bookmarks
+    </a>
+
+    <a href="#" class="sidebar-link" data-page="liked">
+        Liked Stories
+    </a>
+
+    <a href="#" class="sidebar-link" data-page="recent">
+        Recently Read
+    </a>
+
+    <hr>
+
+    <p class="sidebar-label">YOUR ACTIVITY</p>
+
+    <a href="#" class="sidebar-link" data-page="notifications">
+        Notifications
+    </a>
+
+    <a href="#" class="sidebar-link" data-page="messages">
+        Messages
+    </a>
+
+</nav>
+</aside>
          <!-- Center: Navigation -->
             <nav class="main-nav">
                 <a href="index.html" class="active">Home</a>
@@ -127,7 +142,7 @@
 
 
     <!-- HOME CONTENT -->
-    <main class="home-page">
+   <main  class="home-page">
 
         <!-- WELCOME -->
         <section class="home-welcome">
@@ -427,7 +442,42 @@
         </div>   
         </section>
 
+                </section>
+        <!-- END MY LIST -->
+
+
+        <!-- BOOKMARKS PAGE -->
+        <section class="library-page" id="page-bookmarks" style="display: none;">
+
+            <div class="section-heading">
+                <div>
+                    <h2>YOUR BOOKMARKS</h2>
+                    <p>Stories you've saved for later.</p>
+                </div>
+            </div>
+
+            <div class="bookmarks-content">
+
+                <article class="bookmark-card">
+                    <div class="bookmark-poster">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23"
+                             alt="Garden of Secrets Cover">
+                    </div>
+
+                    <div class="bookmark-info">
+                        <h3>Garden of Secrets</h3>
+                        <p>by elowen</p>
+                        <span>FANTASY</span>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+        <!-- END BOOKMARKS PAGE -->
+
     </main>
+  
 
     <footer class="site-footer">
 
