@@ -1,6 +1,6 @@
 
 // =====================================
-// AULUNE STORY DATABASE
+// MYVERSE STORY DATABASE
 // =====================================
 
 const initialStories = [
@@ -69,12 +69,12 @@ const initialStories = [
 // =====================================
 
 
-function getAuluneStories() {
-    let savedStories = localStorage.getItem("auluneStories");
+function getMYVERSEStories() {
+    let savedStories = localStorage.getItem("MYVERSEStories");
 
     if (!savedStories) {
         localStorage.setItem(
-            "auluneStories",
+            "MYVERSEStories",
             JSON.stringify(initialStories)
         );
 
@@ -100,7 +100,7 @@ function getAuluneStories() {
     }
 
     localStorage.setItem(
-        "auluneStories",
+        "MYVERSEStories",
         JSON.stringify(stories)
     );
 

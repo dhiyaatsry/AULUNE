@@ -12,11 +12,6 @@
 
     <div class="detail-backdrop" id="detailBackdrop"></div>
 
-    <header class="detail-topbar">
-        <a href="discover.html" class="detail-back">←</a>
-        <span class="detail-brand">MYVERSE</span>
-        <button class="detail-more" aria-label="More options">⋮</button>
-    </header>
     
 <header class="site-header">
 
@@ -40,7 +35,7 @@
 
         </div>
 
-        <a href="index.html" class="logo">AULUNE</a>
+        <a href="index.html" class="logo">MYVERSE</a>
 
     </div>
 
@@ -50,7 +45,7 @@
     <aside class="sidebar">
 
         <div class="sidebar-header">
-            <h2>AULUNE</h2>
+            <h2>MYVERSE</h2>
             <button class="close-sidebar">x</button>
         </div>
 
@@ -222,7 +217,7 @@
 
     const storyId = urlParams.get("id") || "where-dreams-bloom";
 
-    const allStories = getAuluneStories();
+    const allStories = getMYVERSEStories();
 
     const story = allStories.find(item => item.id === storyId);
 
@@ -243,7 +238,7 @@
 
     } else {
 
-        document.title = story.title + " | AULUNE";
+        document.title = story.title + " | MYVERSE";
 
         document.getElementById("storyTitle").textContent =
             story.title;
