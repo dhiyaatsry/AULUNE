@@ -598,6 +598,99 @@ body {
     background: #F4EFE6;
 }
 
+/* FEATURED UNIVERSE - MOBILE */
+@media (max-width: 600px) {
+
+    .featured-universe {
+        height: auto;
+        min-height: 570px;
+        background-position: center;
+    }
+
+    .featured-overlay {
+        min-height: 570px;
+        height: auto;
+        padding: 22px 18px 18px;
+        gap: 20px;
+    }
+
+    .featured-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .featured-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+        margin: 0;
+        padding: 0 25px;
+    }
+
+    .featured-cover {
+        width: 125px;
+        height: 185px;
+    }
+
+    .featured-info {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .featured-badges {
+        justify-content: center;
+        margin-bottom: 9px;
+    }
+
+    .featured-title {
+        font-size: 22px;
+        line-height: 1.25;
+    }
+
+    .featured-author {
+        font-size: 11px;
+        margin: 8px 0 13px;
+    }
+
+    .featured-metadata p {
+        font-size: 10px;
+        line-height: 1.4;
+        margin: 5px 0;
+    }
+
+    .featured-buttons {
+        justify-content: center;
+        margin-top: 15px;
+        gap: 8px;
+    }
+
+    .read-button,
+    .save-button {
+        padding: 9px 16px;
+        font-size: 10px;
+    }
+
+    .carousel-arrow {
+        width: 28px;
+        height: 28px;
+        font-size: 19px;
+    }
+
+    .arrow-left {
+        left: 5px;
+    }
+
+    .arrow-right {
+        right: 5px;
+    }
+
+    .carousel-indicators {
+        margin-top: auto;
+    }
+
+}
+
 /* READER'S PICK */
 
 .readers-pick {
@@ -2597,5 +2690,249 @@ a.channel-item {
 
     .reaction-list {
         gap: 7px;
+    }
+}
+
+/* FOOTER RESPONSIVE */
+@media (max-width: 600px) {
+
+    .footer-social {
+        padding: 24px 0;
+    }
+
+    .footer-social h3 {
+        margin-bottom: 18px;
+        font-size: 14px;
+    }
+
+    .social-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 16px;
+        row-gap: 20px;
+        width: 100%;
+    }
+
+    .social-links a {
+        gap: 10px;
+        font-size: 13px;
+        min-width: 0;
+    }
+
+    .social-icon {
+        flex-shrink: 0;
+    }
+
+    .footer-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+    }
+
+}
+
+/* COMMUNITY RESPONSIVE */
+@media (max-width: 650px) {
+
+    .community-page {
+        padding: 30px 5%;
+    }
+
+    /* COMMUNITY HERO */
+    .community-hero {
+        padding: 48px 18px 42px;
+        margin-bottom: 28px;
+        border-radius: 13px;
+    }
+
+    .community-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+        margin-bottom: 14px;
+    }
+
+    .community-hero h1 {
+        font-size: 29px;
+        line-height: 1.25;
+    }
+
+    .community-hero > p:last-child {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    /* SECTION HEADING */
+    .section-heading {
+        align-items: flex-end;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .section-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .view-all {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    /* MY CHANNELS */
+    .channel-item {
+        gap: 12px;
+        padding: 17px 5px;
+    }
+
+    .channel-avatar {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+    }
+
+    .channel-title {
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .channel-title h3 {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .channel-time {
+        font-size: 9px;
+    }
+
+    .channel-author {
+        font-size: 10px;
+    }
+
+    .channel-preview {
+        font-size: 11px;
+    }
+
+    /* DISCOVER CHANNELS */
+    .discover-channels {
+        margin-top: 48px;
+    }
+
+    .discover-channel-item {
+        gap: 12px;
+        padding: 18px 5px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .discover-channel-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .discover-channel-info h3 {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .discover-description {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .channel-followers {
+        font-size: 10px;
+    }
+
+    .channel-follow-btn {
+        margin-left: 60px;
+        margin-top: -5px;
+        padding: 8px 15px;
+        font-size: 10px;
+    }
+
+}
+
+/* ================================
+   MOBILE HEADER
+================================ */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 14px 8px;
+        padding: 14px 16px;
+    }
+
+    .header-left {
+        display: contents;
+    }
+
+    .menu-button {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 23px;
+        padding: 0;
+    }
+
+    .logo {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 20px;
+        letter-spacing: 1.5px;
+        white-space: nowrap;
+    }
+
+    .header-actions {
+        grid-column: 3;
+        grid-row: 1;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .header-actions button {
+        flex-shrink: 0;
+    }
+
+    .header-actions svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .mode-switcher {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+        max-width: 100%;
+    }
+
+    .mode-option {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .main-nav {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        justify-content: center;
+        gap: 24px;
+        width: 100%;
+    }
+
+    .main-nav a {
+        font-size: 13px;
+        white-space: nowrap;
     }
 }
