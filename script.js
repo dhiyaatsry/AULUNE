@@ -147,6 +147,26 @@ if (channelMenuBtn && channelDropdown) {
 ================================= */
 
 if (document.body.classList.contains("channel-detail-body")) {
+        // GET CHANNEL NAME FROM URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentChannelName = urlParams.get("channel");
+    const channelInfoLink = document.getElementById("channelInfoLink");
+
+if (channelInfoLink) {
+    channelInfoLink.href =
+        "channel-info.html?channel=" +
+        encodeURIComponent(currentChannelName || "The Last September");
+}
+
+    if (currentChannelName) {
+        const channelTitle = document.querySelector(
+    ".channel-profile-info h1"
+);
+
+        if (channelTitle) {
+            channelTitle.textContent = currentChannelName;
+        }
+    }
 
     // ELEMENTS
     const channelDropdown = document.getElementById("channelDropdown");
@@ -449,27 +469,6 @@ if (document.body.classList.contains("channel-detail-body")) {
         }
     });
 
-
-    // =================================
-    // D. FOLLOW CHANNEL
-    // =================================
-
-    const followButton = document.getElementById(
-        "channelFollowBtn"
-    );
-
-    if (followButton) {
-        followButton.addEventListener("click", function() {
-            const isFollowing =
-                followButton.classList.toggle("selected");
-
-            followButton.textContent = isFollowing
-                ? "✓ Following"
-                : "+ Follow Channel";
-        });
-    }
-
-
     // =================================
     // E. CONNECT DROPDOWN ACTIONS
     // =================================
@@ -492,8 +491,9 @@ if (document.body.classList.contains("channel-detail-body")) {
                     shareChannel();
                 }
 
-                if (action === "info") {
-                    window.location.href = "channel-info.html";
+               if (action === "info") {
+                    window.location.href =
+                        "channel-info.html" + window.location.search;
                 }
 
                 if (action === "report") {
@@ -605,6 +605,26 @@ if (document.body.classList.contains("channel-detail-body")) {
 
 // Pastikan fungsi hanya berjalan di halaman Channel Info
 if (document.body.classList.contains("channel-info-body")) {
+        // GET CHANNEL NAME FROM URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentChannelName = urlParams.get("channel");
+    // BACK TO CHANNEL
+    const backToChannelLink = document.getElementById("backToChannelLink");
+
+    if (backToChannelLink) {
+        backToChannelLink.href =
+            "channel.html?channel=" +
+            encodeURIComponent(currentChannelName || "The Last September");
+    }
+    if (currentChannelName) {
+       const channelTitle = document.querySelector(
+    ".channel-profile-info h1"
+);
+
+        if (channelTitle) {
+            channelTitle.textContent = currentChannelName;
+        }
+    }
 
     // A. Placeholder links
     const comingSoonLinks = document.querySelectorAll("[data-coming-soon]");
@@ -661,7 +681,9 @@ const modalExtra = communityModal.querySelector(".modal-extra");
 const modalConfirm = communityModal.querySelector(".modal-confirm-btn");
 const modalCancel = communityModal.querySelector(".modal-cancel-btn");
 const modalClose = communityModal.querySelector(".modal-close-btn");
-
+const channelName = document.querySelector(
+    ".channel-info-profile-details h1"
+)?.textContent.trim() || "The Last September";
 function closeCommunityModal() {
     communityModal.classList.remove("active");
     document.body.classList.remove("modal-open");
@@ -672,42 +694,78 @@ function openCommunityModal() {
     document.body.classList.add("modal-open");
 }
 
+
 // LEAVE COMMUNITY
 if (leaveButton) {
     leaveButton.addEventListener("click", function() {
 
         modalTitle.textContent = "Leave this Community?";
         modalMessage.textContent =
-            "Are you sure you want to leave The Last September? You won't receive updates from this community anymore.";
+            `Are you sure you want to leave ${channelName}? You won't receive updates from this community anymore.`;
 
         modalExtra.innerHTML = "";
-
         modalConfirm.textContent = "Leave";
         modalConfirm.className = "modal-confirm-btn danger-btn";
 
         openCommunityModal();
 
         modalConfirm.onclick = function() {
-            leaveButton.textContent = "You Left This Community";
-            leaveButton.disabled = true;
-            leaveButton.classList.add("selected");
 
-            closeCommunityModal();
+            // 1. REMOVE FROM FOLLOWING
+            let followedChannels = JSON.parse(
+                localStorage.getItem("myverseFollowedChannels") || "[]"
+            );
 
-            modalTitle.textContent = "You've Left the Community";
-            modalMessage.textContent =
-                "You have successfully left The Last September.";
+            followedChannels = followedChannels.filter(
+                name => name !== channelName
+            );
 
-            modalExtra.innerHTML = "";
-            modalConfirm.textContent = "Done";
-            modalConfirm.className = "modal-confirm-btn";
+            localStorage.setItem(
+                "myverseFollowedChannels",
+                JSON.stringify(followedChannels)
+            );
 
-            openCommunityModal();
+            // 2. UPDATE FOLLOWER COUNT
+            let followerCounts = JSON.parse(
+                localStorage.getItem("myverseFollowerCounts") || "{}"
+            );
 
-            modalConfirm.onclick = closeCommunityModal;
+            if (
+                Object.prototype.hasOwnProperty.call(
+                    followerCounts,
+                    channelName
+                )
+            ) {
+                followerCounts[channelName] = Math.max(
+                    0,
+                    Number(followerCounts[channelName]) - 1
+                );
+
+                localStorage.setItem(
+                    "myverseFollowerCounts",
+                    JSON.stringify(followerCounts)
+                );
+            }
+            // SAVE LEFT CHANNEL
+            let leftChannels = JSON.parse(
+                localStorage.getItem("myverseLeftChannels") || "[]"
+            );
+
+            if (!leftChannels.includes(channelName)) {
+                leftChannels.push(channelName);
+            }
+
+            localStorage.setItem(
+                "myverseLeftChannels",
+                JSON.stringify(leftChannels)
+            );
+            // 3. REDIRECT TO COMMUNITY
+            window.location.href = "community.html";
         };
     });
 }
+
+
 
 // REPORT COMMUNITY
 if (reportButton) {
@@ -1881,4 +1939,282 @@ if (document.body.classList.contains("post-detail-body")) {
             }
         });
     }
+}
+
+
+/* =========================================
+   COMMUNITY — FOLLOW / UNFOLLOW SYSTEM
+========================================= */
+
+if (document.querySelector(".community-page")) {
+
+    const followButtons = document.querySelectorAll(
+        ".discover-channel-item .channel-follow-btn"
+    );
+
+    const channelList = document.querySelector(".channel-list");
+    // REMOVE CHANNELS THAT HAVE BEEN LEFT
+const leftChannels = JSON.parse(
+    localStorage.getItem("myverseLeftChannels") || "[]"
+);
+
+channelList.querySelectorAll(".channel-item").forEach(function(item) {
+    const channelName = item.dataset.channelName;
+
+    if (leftChannels.includes(channelName)) {
+        item.remove();
+    }
+});
+    let followedChannels = JSON.parse(
+        localStorage.getItem("myverseFollowedChannels") || "[]"
+    );
+
+    let followerCounts = JSON.parse(
+        localStorage.getItem("myverseFollowerCounts") || "{}"
+    );
+
+    // Convert angka seperti 1.2K menjadi 1200
+    function parseFollowerCount(text) {
+        const value = text.trim().toUpperCase();
+
+        if (value.includes("K")) {
+            return Math.round(parseFloat(value) * 1000);
+        }
+
+        if (value.includes("M")) {
+            return Math.round(parseFloat(value) * 1000000);
+        }
+
+        return parseInt(value.replace(/[^0-9]/g, "")) || 0;
+    }
+
+    // Format angka followers
+    function formatFollowerCount(number) {
+        if (number >= 1000000) {
+            return (number / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+        }
+
+        if (number >= 1000) {
+            return (number / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+        }
+
+        return number.toString();
+    }
+
+    // Update tampilan tombol dan followers
+    function updateFollowButton(button, isFollowing) {
+        const card = button.closest(".discover-channel-item");
+        const channelName = card.querySelector("h3").textContent.trim();
+        const followerElement = card.querySelector(".channel-followers");
+
+        button.textContent = isFollowing ? "Following ✓" : "+ Follow";
+        button.classList.toggle("is-following", isFollowing);
+        button.setAttribute("aria-pressed", isFollowing);
+
+        followerElement.textContent =
+            formatFollowerCount(followerCounts[channelName]) + " followers";
+    }
+
+    // Membuat item channel di My Channels
+    function createMyChannel(card) {
+        const channelName = card.querySelector("h3").textContent.trim();
+        const image = card.querySelector(".channel-avatar img");
+        const author = card.querySelector(".channel-author");
+
+        // Jangan membuat item duplikat
+        const existingChannel = [...channelList.querySelectorAll(".channel-item")]
+            .find(item => item.dataset.channelName === channelName);
+
+        if (existingChannel) {
+            existingChannel.remove();
+        }
+
+        const channelItem = document.createElement("a");
+        channelItem.href =
+    "channel.html?channel=" + encodeURIComponent(channelName);
+        channelItem.className = "channel-item";
+        channelItem.dataset.channelName = channelName;
+
+        channelItem.innerHTML = `
+            <div class="channel-avatar">
+                <img src="${image.src}" alt="${channelName}">
+            </div>
+
+            <div class="channel-info">
+                <div class="channel-title">
+                    <h3>${channelName}</h3>
+                    <span class="channel-time">Just now</span>
+                </div>
+
+                <p class="channel-author">${author.textContent}</p>
+
+                <p class="channel-preview">
+                    You're now following this channel. Stay tuned for new updates!
+                </p>
+            </div>
+        `;
+
+        // Selalu letakkan channel baru di paling atas
+        channelList.prepend(channelItem);
+    }
+
+    // Menghapus channel dari My Channels
+    function removeMyChannel(channelName) {
+        const channelItem = [...channelList.querySelectorAll(".channel-item")]
+            .find(item => item.dataset.channelName === channelName);
+
+        if (channelItem) {
+            channelItem.remove();
+        }
+    }
+
+    // Inisialisasi followers dan tampilan awal
+    followButtons.forEach(function(button) {
+        const card = button.closest(".discover-channel-item");
+        const channelName = card.querySelector("h3").textContent.trim();
+        const followerElement = card.querySelector(".channel-followers");
+
+        const baseCount = parseFollowerCount(followerElement.textContent);
+
+        // Jika belum pernah tersimpan, gunakan angka awal dari HTML
+        if (followerCounts[channelName] === undefined) {
+            followerCounts[channelName] =
+                baseCount + (followedChannels.includes(channelName) ? 1 : 0);
+        }
+
+        const isFollowing = followedChannels.includes(channelName);
+
+        updateFollowButton(button, isFollowing);
+
+     // Tampilkan kembali channel yang sudah di-follow
+        if (isFollowing) {
+            createMyChannel(card);
+
+            // Sembunyikan dari Discover Channels
+            card.style.display = "none";
+        } else {
+            card.style.display = "";
+        }
+       // Event Follow / Unfollow
+button.addEventListener("click", function() {
+
+    const isCurrentlyFollowing =
+        followedChannels.includes(channelName);
+
+    if (isCurrentlyFollowing) {
+
+        // UNFOLLOW
+        followedChannels = followedChannels.filter(
+            name => name !== channelName
+        );
+
+        followerCounts[channelName] = Math.max(
+            0,
+            followerCounts[channelName] - 1
+        );
+
+        removeMyChannel(channelName);
+
+    } else {
+
+        // FOLLOW
+        followedChannels.push(channelName);
+
+        followerCounts[channelName] += 1;
+
+        createMyChannel(card);
+    }
+
+    // Update Discover visibility
+    card.style.display = isCurrentlyFollowing ? "" : "none";
+
+    // Simpan perubahan
+    localStorage.setItem(
+        "myverseFollowedChannels",
+        JSON.stringify(followedChannels)
+    );
+
+    localStorage.setItem(
+        "myverseFollowerCounts",
+        JSON.stringify(followerCounts)
+    );
+
+        updateFollowButton(
+        button,
+        !isCurrentlyFollowing
+    );
+
+});
+
+
+// TUTUP FOLLOW BUTTONS FOREACH
+});
+
+// TUTUP COMMUNITY SYSTEM
+}
+// CHANNEL FOLLOWING SYSTEM
+// =====================================
+
+const channelFollowBtn = document.getElementById("channelFollowBtn");
+
+if (channelFollowBtn) {
+
+    const channelName = document.querySelector(
+        ".channel-profile-info h1"
+    ).textContent.trim();
+
+    function getFollowedChannels() {
+        return JSON.parse(
+            localStorage.getItem("myverseFollowedChannels") || "[]"
+        );
+    }
+
+    function updateFollowButton() {
+        const followedChannels = getFollowedChannels();
+        const isFollowing = followedChannels.includes(channelName);
+
+        if (isFollowing) {
+            channelFollowBtn.textContent = "✓ Following";
+            channelFollowBtn.classList.add("following");
+        } else {
+            channelFollowBtn.textContent = "+ Follow Channel";
+            channelFollowBtn.classList.remove("following");
+        }
+    }
+
+    // CHECK STATUS
+    updateFollowButton();
+
+    // FOLLOW / UNFOLLOW
+    channelFollowBtn.addEventListener("click", function() {
+        let followedChannels = getFollowedChannels();
+
+        if (followedChannels.includes(channelName)) {
+            followedChannels = followedChannels.filter(
+                name => name !== channelName
+            );
+        } else {
+            followedChannels.push(channelName);
+        }
+
+        localStorage.setItem(
+            "myverseFollowedChannels",
+            JSON.stringify(followedChannels)
+        );
+
+        updateFollowButton();
+
+        window.dispatchEvent(
+            new Event("myverseFollowingUpdated")
+        );
+    });
+
+    // LISTEN FOR CHANGES
+    window.addEventListener("myverseFollowingUpdated", updateFollowButton);
+
+    window.addEventListener("storage", function(event) {
+        if (event.key === "myverseFollowedChannels") {
+            updateFollowButton();
+        }
+    });
 }
